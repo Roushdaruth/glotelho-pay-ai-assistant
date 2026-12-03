@@ -51,16 +51,16 @@ Un **assistant conversationnel disponible 24 h/24**, composé de trois briques :
 ## ✨ Fonctionnalités
 
 **Pour l'utilisateur**
-- 💬 Discussion en langage naturel avec l'assistant Glotelho Pay
-- 📋 Questions fréquentes proposées dès le premier message, sélectionnables par leur numéro
-- 📄 **Envoi de documents** : le texte d'un **PDF** ou d'une **image** (capture d'écran d'un reçu, par exemple) est extrait automatiquement grâce à l'**OCR**, puis analysé
-- 🕓 Conservation de l'historique des échanges
+-  Discussion en langage naturel avec l'assistant Glotelho Pay
+-  Questions fréquentes proposées dès le premier message, sélectionnables par leur numéro
+-  **Envoi de documents** : le texte d'un **PDF** ou d'une **image** (capture d'écran d'un reçu, par exemple) est extrait automatiquement grâce à l'**OCR**, puis analysé
+-  Conservation de l'historique des échanges
 
 **Pour l'administrateur**
-- 🔐 Connexion sécurisée avec rôle administrateur
-- ➕ Ajout, modification et suppression de questions-réponses dans la base de connaissances
-- 📚 Import de documents (PDF, images) pour enrichir les ressources de l'assistant
-- 🔎 Consultation de l'historique complet des conversations
+-  Connexion sécurisée avec rôle administrateur
+-  Ajout, modification et suppression de questions-réponses dans la base de connaissances
+-  Import de documents (PDF, images) pour enrichir les ressources de l'assistant
+-  Consultation de l'historique complet des conversations
 
 **Logique de réponse hybride** : l'assistant cherche d'abord la question la plus proche dans la base (similarité de texte). S'il la trouve, il renvoie la réponse validée par l'entreprise. Sinon, il génère une réponse avec le LLM Mistral, dans le rôle d'un conseiller Glotelho Pay. Ce fonctionnement combine **fiabilité** (réponses officielles) et **souplesse** (questions imprévues).
 
@@ -114,7 +114,7 @@ flowchart LR
 
 ![Diagramme de séquence](docs/images/diagramme-de-sequence.png)
 
-## ⚖️ Choix techniques
+##  Choix techniques
 
 Avant de développer, j'ai comparé les principales plateformes de chatbot du marché :
 
@@ -122,13 +122,13 @@ Avant de développer, j'ai comparé les principales plateformes de chatbot du ma
 
 **Ma décision :** plutôt qu'une plateforme toute faite, j'ai construit une API sur mesure connectée à un **grand modèle de langage (Mistral)**. Cela permet de garder la maîtrise des données et des réponses validées par l'entreprise, tout en bénéficiant de la compréhension du langage d'un LLM moderne. Mistral, développé en France, gère aussi très bien le français, la langue principale des utilisateurs.
 
-## 📅 Gestion du projet
+##  Gestion du projet
 
 Projet mené seule sur **8 semaines**, avec une approche par étapes : analyse du besoin, rédaction du cahier des charges, modélisation UML, maquettes, développement des plateformes et du backend, évaluation, puis soutenance.
 
 ![Planning Gantt du projet](docs/images/planning-gantt.png)
 
-## 💻 Extraits de code
+##  Extraits de code
 
 Une sélection de fichiers est disponible dans le dossier [`extraits-de-code/`](extraits-de-code) :
 
@@ -141,7 +141,7 @@ Une sélection de fichiers est disponible dans le dossier [`extraits-de-code/`](
 
 Le code source complet est conservé dans un dépôt privé. Il peut être présenté **sur demande**, par exemple lors d'un entretien.
 
-## 📊 Bilan, limites et suite
+##  Bilan, limites et suite
 
 **Livré :** un prototype fonctionnel de bout en bout (chat, API intelligente avec LLM et OCR, base de données, plateforme d'administration), présenté en démonstration lors de la soutenance.
 
@@ -151,12 +151,12 @@ Le code source complet est conservé dans un dépôt privé. Il peut être prés
 - L'identification de l'utilisateur dans le chat reste à finaliser.
 
 **Améliorations prévues :**
-- 🔍 **RAG (génération augmentée par recherche)** : fournir au LLM les passages pertinents des documents de l'entreprise, pour des réponses plus précises et sourcées
-- 🎙️ Assistant vocal (reconnaissance et synthèse vocale) pour rendre le service accessible aux personnes qui lisent ou écrivent difficilement
-- ✏️ Correction des réponses de l'IA par les superviseurs, pour améliorer l'assistant en continu
-- 🌍 Prise en charge complète du français et de l'anglais
+-  **RAG (génération augmentée par recherche)** : fournir au LLM les passages pertinents des documents de l'entreprise, pour des réponses plus précises et sourcées
+-  Assistant vocal (reconnaissance et synthèse vocale) pour rendre le service accessible aux personnes qui lisent ou écrivent difficilement
+-  Correction des réponses de l'IA par les superviseurs, pour améliorer l'assistant en continu
+-  Prise en charge complète du français et de l'anglais
 
-## 🎓 Ce que ce projet m'a appris
+##  Ce que ce projet m'a appris
 
 - **Intégrer un LLM dans un vrai produit**, avec ses limites : un LLM seul peut inventer des réponses, d'où la logique hybride avec une base de réponses validées.
 - **Traiter des données non structurées** : extraire du texte de PDF et d'images avec l'OCR.
@@ -186,6 +186,6 @@ I led the full project alone over 8 weeks: requirements, benchmark of chatbot pl
 - GitHub : [@Roushdaruth](https://github.com/Roushdaruth)
 - E-mail : ruth.youbi@2028.icam.fr
 
-## ⚖️ Droits
+##  Droits
 
 © 2025 Ruth Roushda YOUBI DJIPOUCHI. **Tous droits réservés.** Ce dépôt est publié uniquement pour présenter mon travail. Aucune réutilisation du code, des textes, des diagrammes ou des maquettes n'est autorisée sans mon accord écrit (voir [LICENSE](LICENSE)). Le nom et le logo Glotelho / Glotelho Pay appartiennent à leurs propriétaires.
