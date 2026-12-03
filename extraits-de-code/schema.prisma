@@ -1,0 +1,119 @@
+// © 2025 Ruth Roushda YOUBI DJIPOUCHI. Tous droits réservés. Extrait publié à titre de portfolio uniquement.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int            @id @default(autoincrement())  
+ name          String 
+ email         String         @unique  
+ password      String
+ role          user_role           @default(USER)  
+ createdAt     DateTime       @default(now()) 
+ updatedAt     DateTime       @updatedAt  
+ isAdmin   Boolean @default(false)
+refreshTokens RefreshToken[]
+Conversations     Conversation[]
+  sessions     Session[]
+   questions     Question[]
+  answers       Answer[]
+  resources     Resources[]
+  uploadedFiles  UploadedFile[]
+  
+  }
+
+
+model Conversation {
+  id              Int      @id @default(autoincrement())
+  conversation_id String   @unique
+  title           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  userId          Int
+  user            User    @relation(fields: [userId], references: [id])
+  messages        Message[]
+}
+
+model Message {
+  id             Int       @id @default(autoincrement())
+  conversationId Int
+  sender         String    // Exemple de valeur : 'user' ou 'assistant'
+  content        String    @db.LongText
+  createdAt      DateTime  @default(now())
+
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+}
+
+model Question {
+  id         Int       @id @default(autoincrement())
+  text       String
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  userId     Int
+  user       User      @relation(fields: [userId], references: [id])
+  answers    Answer[]  
+}
+model Answer {
+  id          Int       @id @default(autoincrement())
+  text        String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  questionId  Int
+  question    Question  @relation(fields: [questionId], references: [id], onDelete: Cascade) // ✅ ici
+  userId      Int
+  user        User      @relation(fields: [userId], references: [id])
+}
+
+model Resources {
+  id         Int      @id @default(autoincrement())
+  question   String
+  answer     String
+  content        String         // texte extrait du PDF
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  userId    Int?
+  user      User?  @relation(fields: [userId], references: [id])
+}
+
+model Session {
+  id         Int      @id @default(autoincrement())
+  token      String
+  createdAt  DateTime @default(now())
+  expireAt   DateTime
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())  
+ token     String   @unique  
+ userId    Int
+ user      User     @relation(fields: [userId], references: [id])  
+ expiresAt DateTime  
+ createdAt DateTime @default(now())
+}
+
+
+model UploadedFile {
+  id            Int      @id @default(autoincrement())
+  filename      String
+  path          String
+  fileType      String
+  extractedText String
+  iaResponse    String
+  createdAt     DateTime @default(now())
+
+  userId Int
+  user   User @relation(fields: [userId], references: [id])
+}
+
+enum user_role {
+  ADMIN
+  USER
+}
